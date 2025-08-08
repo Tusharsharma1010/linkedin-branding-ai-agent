@@ -2,19 +2,9 @@ import streamlit as st
 import json
 from datetime import datetime
 from openai import OpenAI
-from scheduler import save_scheduled_post, load_scheduled_posts
-from analytics import get_mock_analytics
 
-import json
-
-with open("config.json") as f:
-    key = json.load(f)["OPENAI_API_KEY"]
-
-client = OpenAI(api_key=key)
-
-# --- OpenAI Configuration ---
-import os
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+# --- Initialize OpenAI client using Streamlit Secrets ---
+client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 
 # --- Page Setup ---
 st.set_page_config(page_title="LinkedIn Branding AI", layout="wide")
@@ -26,7 +16,7 @@ profile_bio = st.text_area("Paste your LinkedIn bio or describe your background"
 industry = st.selectbox("Select your industry", ["AI", "Marketing", "Finance", "Healthcare", "Education"])
 goals = st.text_input("What are your personal branding goals?", "Become a thought leader in AI")
 
-# --- Industry Trends (Mock) ---
+# --- Industry Trends (Mocked) ---
 st.header("📈 Industry Trends")
 trends = {
     "AI": ["LLM Agents", "AI Safety", "Multi-modal Models"],
@@ -36,26 +26,25 @@ trends = {
     "Education": ["AI Tutors", "Hybrid Learning", "Credentialing Platforms"]
 }
 st.write("**Latest Trends:**")
-for t in trends[industry][:3]:
+for t in trends[industry]:
     st.write(f"- {t}")
 
-# --- Content Generator ---
+# --- AI Content Generator ---
 st.header("✍️ AI Content Generator")
 post_type = st.selectbox("Select post type", ["Text Post", "Carousel Headings", "Article Intro"])
 
 if st.button("Generate Post"):
-    with st.spinner("Generating using GPT-4..."):
+    with st.spinner("Generating using GPT..."):
         prompt = f"""
         You are a LinkedIn content expert. Generate a {post_type.lower()} for someone in the {industry} industry.
         Their goal: {goals}
         Bio: {profile_bio}
         Include a hook, body, and CTA. Keep it engaging, professional, and concise.
         """
-
         try:
             response = client.chat.completions.create(
-               model="gpt-3.5-turbo", 
-               messages=[{"role": "user", "content": prompt}],
+                model="gpt-3.5-turbo",
+                messages=[{"role": "user", "content": prompt}],
                 temperature=0.7,
                 max_tokens=500
             )
@@ -65,7 +54,7 @@ if st.button("Generate Post"):
 
         st.text_area("Generated Content", value=output, height=300)
 
-# --- Content Scheduler ---
+# --- Post Scheduler ---
 st.header("🗓️ Schedule Post")
 post_text = st.text_area("Paste content to schedule", height=100)
 schedule_date = st.date_input("Pick a date", datetime.today())
