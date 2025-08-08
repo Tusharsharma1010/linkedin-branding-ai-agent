@@ -1,0 +1,82 @@
+🧠 Project Name:
+LinkedIn Personal Branding AI Agent
+by Tushar Sharma
+
+🔧 Prerequisites
+Before using the app, ensure you have:
+
+Python 3.8+
+
+Installed dependencies:
+pip install -r requirements.txt
+
+A valid OpenAI API key (paste in main.py or set via .streamlit/secrets.toml)
+
+🚀 How to Run the App
+Navigate to project directory:
+cd influenceos_linkedin_agent
+
+Start the Streamlit app:
+streamlit run app/main.py
+
+📋 App Usage Instructions
+1. Profile Setup
+Paste your LinkedIn bio or describe your professional background
+
+Select your industry
+
+Set your personal branding goal
+
+2. View Industry Trends
+The app will show 2–3 current trends (mocked) relevant to your chosen industry
+
+3. Generate Content
+Select the post type:
+
+Text Post
+
+Carousel Headings
+
+Article Intro
+
+Click “Generate Post”
+
+AI will output content based on your profile and trends
+
+4. Schedule Content
+Paste content into the schedule section
+
+Choose date and time
+
+Click “Schedule Post”
+
+Posts will be stored in sample_posts.json
+
+5. View Analytics
+Mocked engagement metrics (likes, comments, shares, sentiment) are shown for demo purposes
+
+🧼 Reset or Clean Data
+If you want to clear all scheduled posts:
+
+Open static/sample_posts.json
+
+Delete all entries or reset the file to:
+[]
+
+🛠 Troubleshooting
+No content generated? Check your OpenAI API key and internet connection
+
+Streamlit not found? Install it via pip install streamlit
+
+File write errors? Ensure you have permission to write to static/sample_posts.json
+📍 Deployment Notes
+For submission, this app is meant to be demoed locally. For future deployment:
+
+Use Streamlit Cloud or Hugging Face Spaces for free hosting
+
+Integrate with OAuth 2.0 for LinkedIn posting
+
+📞 Support
+Created as part of the Influence OS AI Intern Assignment
+Contact: tusharsharmaa322@gmail.com 
+
